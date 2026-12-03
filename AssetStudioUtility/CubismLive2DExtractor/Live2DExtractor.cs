@@ -269,7 +269,9 @@ namespace CubismLive2DExtractor
 
         public void ExtractCubismModel(MonoBehaviour mocMono, string destPath, int parallelTaskCount = 1)
         {
-            var modelName = Model?.Name ?? destPath.Split('/', '\\').Last();
+            var modelName = !string.IsNullOrEmpty(Model?.Name)
+                ? Model.Name
+                : destPath.TrimEnd('/', '\\').Split('/', '\\').Last();
             destPath += Path.DirectorySeparatorChar;
             Directory.CreateDirectory(destPath);
 

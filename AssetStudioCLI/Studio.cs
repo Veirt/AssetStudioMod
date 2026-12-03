@@ -1042,6 +1042,11 @@ namespace AssetStudioCLI
                     var basePath = pathSepIndex > 0
                         ? fullContainerPath.Substring(0, pathSepIndex)
                         : fullContainerPath;
+                    const string modelSubdir = "/model";
+                    if (basePath.EndsWith(modelSubdir, StringComparison.OrdinalIgnoreCase) && basePath.Length > modelSubdir.Length)
+                    {
+                        basePath = basePath.Substring(0, basePath.Length - modelSubdir.Length);
+                    }
                     tempMocPathDict.Add(mocMono, (fullContainerPath, basePath));
                 }
                 else if (searchByFilename)
@@ -1233,9 +1238,12 @@ namespace AssetStudioCLI
                     var fileName = string.IsNullOrEmpty(mocMono.assetsFile.originalPath)
                         ? Path.GetFileNameWithoutExtension(mocMono.assetsFile.fileName)
                         : Path.GetFileNameWithoutExtension(mocMono.assetsFile.originalPath);
+                    var containerName = containers.ContainsKey(mocMono)
+                        ? Path.GetFileNameWithoutExtension(srcContainer)
+                        : fileName;
                     var modelName = !string.IsNullOrEmpty(cubismModel?.Name)
                         ? cubismModel.Name
-                        : fileName;
+                        : (!string.IsNullOrEmpty(containerName) ? containerName : fileName);
                     Logger.Info($"Model name: \"{modelName}\"");
 
                     string modelPath;
